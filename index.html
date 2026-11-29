@@ -1456,6 +1456,9 @@ Away Player 1 / Away Player 2
 
       <div id="scores-body"></div>
 
+      <!-- Division Standings (rendered when season has standings data) -->
+      <div id="division-standings-wrap" style="margin-top:24px"></div>
+
       <!-- Season Schedule -->
       <div style="margin-top:28px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px">
@@ -2164,7 +2167,70 @@ function buildDefaultSpringSeason() {
   };
 }
 
-function buildDefaultFall2026Season(springSeason, springRosterPrefs) {
+const DEFAULT_FALL_2026_SCHEDULE = [
+  { id:'f26-0913', date:'2026-09-13', time:'TBD', home:'Baseline Authority', away:'Net Warriors 4.0',   homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-0920', date:'2026-09-20', time:'TBD', home:'Baseline Authority', away:'Serves You Right',   homeCapt:'Elan Vasudevan', awayCapt:'Mark Weber',  venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-0927', date:'2026-09-27', time:'TBD', home:'Baseline Authority', away:'Wilco Warriors',     homeCapt:'Elan Vasudevan', awayCapt:'Brian Winans',venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-1004', date:'2026-10-04', time:'TBD', home:'Baseline Authority', away:'RP Ballers',         homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-1011', date:'2026-10-11', time:'TBD', home:'Baseline Authority', away:'Tennis Baggage 4.0', homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-1018', date:'2026-10-18', time:'TBD', home:'Baseline Authority', away:'Eyes of Texas',      homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-1025', date:'2026-10-25', time:'TBD', home:'Baseline Authority', away:'Courtyard 4.0 F26',  homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-1101', date:'2026-11-01', time:'TBD', home:'Baseline Authority', away:'Tasteful Tweeners',  homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-1115', date:'2026-11-15', time:'TBD', home:'Baseline Authority', away:'Balcones Breakers',  homeCapt:'Elan Vasudevan', awayCapt:'Casey Bell',  venue:"Old Settler's Park Tennis Courts", isBye:false },
+];
+
+const DEFAULT_FALL_2026_PRACTICE_WEEKS = [
+  ['2026-09-07','2026-09-08','2026-09-09','2026-09-10','2026-09-11'],
+  ['2026-09-14','2026-09-15','2026-09-16','2026-09-17','2026-09-18'],
+  ['2026-09-21','2026-09-22','2026-09-23','2026-09-24','2026-09-25'],
+  ['2026-09-28','2026-09-29','2026-09-30','2026-10-01','2026-10-02'],
+  ['2026-10-05','2026-10-06','2026-10-07','2026-10-08','2026-10-09'],
+  ['2026-10-12','2026-10-13','2026-10-14','2026-10-15','2026-10-16'],
+  ['2026-10-19','2026-10-20','2026-10-21','2026-10-22','2026-10-23'],
+  ['2026-10-26','2026-10-27','2026-10-28','2026-10-29','2026-10-30'],
+  ['2026-11-02','2026-11-03','2026-11-04','2026-11-05','2026-11-06'],
+  ['2026-11-09','2026-11-10','2026-11-11','2026-11-12','2026-11-13'],
+];
+
+const DEFAULT_FALL_2026_STANDINGS = [
+  { team:'Wilco Warriors',     wins:8, losses:1, indivW:31, indivL:14, setsW:67, setsL:36, gamesW:431, gamesL:348, gamesPct:'57.09%' },
+  { team:'Tasteful Tweeners',  wins:6, losses:2, indivW:26, indivL:14, setsW:60, setsL:35, gamesW:416, gamesL:329, gamesPct:'55.84%' },
+  { team:'Baseline Authority', wins:6, losses:2, indivW:21, indivL:19, setsW:46, setsL:45, gamesW:363, gamesL:354, gamesPct:'50.63%' },
+  { team:'Net Warriors 4.0',   wins:5, losses:3, indivW:21, indivL:19, setsW:45, setsL:44, gamesW:377, gamesL:383, gamesPct:'49.59%' },
+  { team:'RP Ballers',         wins:4, losses:5, indivW:21, indivL:24, setsW:47, setsL:53, gamesW:395, gamesL:397, gamesPct:'50.64%' },
+  { team:'Eyes of Texas',      wins:3, losses:5, indivW:20, indivL:20, setsW:44, setsL:48, gamesW:368, gamesL:378, gamesPct:'49.33%' },
+  { team:'Courtyard 4.0 F26',  wins:3, losses:6, indivW:19, indivL:26, setsW:44, setsL:55, gamesW:374, gamesL:404, gamesPct:'49.60%' },
+  { team:'Serves You Right',   wins:3, losses:5, indivW:19, indivL:21, setsW:44, setsL:43, gamesW:357, gamesL:340, gamesPct:'50.38%' },
+  { team:'Tennis Baggage 4.0', wins:1, losses:6, indivW:11, indivL:24, setsW:29, setsL:53, gamesW:266, gamesL:371, gamesPct:'42.56%' },
+  { team:'Balcones Breakers',  wins:1, losses:5, indivW:9,  indivL:21, setsW:23, setsL:45, gamesW:225, gamesL:316, gamesPct:'40.26%' },
+];
+
+const DEFAULT_FALL_2026_MATCHES = [
+  { id:'lm_f26_0913_netwarriors', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-13', homeTeam:'Baseline Authority', awayTeam:'Net Warriors 4.0',   homeWins:1, awayWins:4, lines:[], summaryOnly:true, confirmed:true },
+  { id:'lm_f26_0920_servesyou',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-20', homeTeam:'Baseline Authority', awayTeam:'Serves You Right',   homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
+  { id:'lm_f26_0927_wilco',       seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-27', homeTeam:'Baseline Authority', awayTeam:'Wilco Warriors',     homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
+  { id:'lm_f26_1004_rpballers',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-04', homeTeam:'Baseline Authority', awayTeam:'RP Ballers',         homeWins:2, awayWins:3, lines:[], summaryOnly:true, confirmed:true },
+  { id:'lm_f26_1011_baggage',     seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-11', homeTeam:'Baseline Authority', awayTeam:'Tennis Baggage 4.0', homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
+  { id:'lm_f26_1018_eyesoftexas', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-18', homeTeam:'Baseline Authority', awayTeam:'Eyes of Texas',      homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
+  { id:'lm_f26_1025_courtyard',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-25', homeTeam:'Baseline Authority', awayTeam:'Courtyard 4.0 F26',  homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
+  { id:'lm_f26_1101_tweeners',    seasonId:FALL_2026_SEASON_ID, matchDate:'2026-11-01', homeTeam:'Baseline Authority', awayTeam:'Tasteful Tweeners',  homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
+];
+
+function buildDefaultFall2026Opponents(springOpponents) {
+  const opps = {};
+  DEFAULT_FALL_2026_STANDINGS.forEach(row => {
+    if (row.team === 'Baseline Authority') return;
+    const prev = springOpponents && springOpponents[row.team];
+    opps[row.team] = {
+      roster: prev && Array.isArray(prev.roster) ? JSON.parse(JSON.stringify(prev.roster)) : [],
+      recentScores: [],
+      teamNotes: `Fall 2026 Mens 4.0 Div 1: ${row.wins}-${row.losses} · Indiv ${row.indivW}-${row.indivL} · Sets ${row.setsW}-${row.setsL} · Games ${row.gamesW}-${row.gamesL} (${row.gamesPct})`
+    };
+  });
+  return opps;
+}
+
+function buildDefaultFall2026Season(springSeason, springRosterPrefs, springOpponents) {
   const srcRoster = (springSeason && Array.isArray(springSeason.roster) && springSeason.roster.length)
     ? springSeason.roster : ROSTER;
   const prefsSrc = springRosterPrefs || {};
@@ -2178,19 +2244,22 @@ function buildDefaultFall2026Season(springSeason, springRosterPrefs) {
   return {
     id: FALL_2026_SEASON_ID,
     name: '2026 Fall',
-    subtitle: 'USTA Fall Adult 18+ · 2026',
+    subtitle: 'USTA Fall Adult 18+ WeekEND · Mens 4.0 Div 1 · 2026',
     teamName: 'Baseline Authority',
+    facility: "Old Settler's Park Tennis Courts · 3255 T C Oatts Ln, Round Rock TX 78665",
+    flightDates: '09/05/2026 - 11/15/2026',
     status: 'active',
     lineFormat: { singles: 2, doubles: 3 },
     roster: clonedRoster,
-    schedule: [],
+    schedule: JSON.parse(JSON.stringify(DEFAULT_FALL_2026_SCHEDULE)),
     noMatchDates: [],
-    practiceWeeks: [],
+    practiceWeeks: JSON.parse(JSON.stringify(DEFAULT_FALL_2026_PRACTICE_WEEKS)),
+    standings: JSON.parse(JSON.stringify(DEFAULT_FALL_2026_STANDINGS)),
     playerLines: [],
     matchLineups: {},
     lineupConfirmations: {},
     rosterPrefs: clonedPrefs,
-    opponents: {},
+    opponents: buildDefaultFall2026Opponents(springOpponents),
     availability: {},
     practiceAvailability: {},
     createdAt: '2026-08-01T00:00:00.000Z'
@@ -2340,9 +2409,49 @@ function mergeDefaults(data) {
       (s && typeof s.name === 'string' && /fall\s*2026|2026\s*fall/i.test(s.name));
   });
   if (!existingFallId) {
-    data.seasons[FALL_2026_SEASON_ID] = buildDefaultFall2026Season(data.seasons[DEFAULT_SEASON_ID], data.rosterPrefs);
+    data.seasons[FALL_2026_SEASON_ID] = buildDefaultFall2026Season(data.seasons[DEFAULT_SEASON_ID], data.rosterPrefs, data.opponents);
   }
   const fallId = existingFallId || FALL_2026_SEASON_ID;
+
+  // One-time safe population of Fall 2026 Div 1 teams, schedule, standings, practice weeks & confirmed team scores
+  if (!data.fall2026DataSeeded && data.seasons[fallId]) {
+    const fs = data.seasons[fallId];
+    if (!fs.subtitle || fs.subtitle === 'USTA Fall Adult 18+ · 2026') {
+      fs.subtitle = 'USTA Fall Adult 18+ WeekEND · Mens 4.0 Div 1 · 2026';
+    }
+    if (!fs.facility) fs.facility = "Old Settler's Park Tennis Courts · 3255 T C Oatts Ln, Round Rock TX 78665";
+    if (!fs.flightDates) fs.flightDates = '09/05/2026 - 11/15/2026';
+    if (!Array.isArray(fs.schedule) || !fs.schedule.length) {
+      fs.schedule = JSON.parse(JSON.stringify(DEFAULT_FALL_2026_SCHEDULE));
+    }
+    if (!Array.isArray(fs.practiceWeeks) || !fs.practiceWeeks.length) {
+      fs.practiceWeeks = JSON.parse(JSON.stringify(DEFAULT_FALL_2026_PRACTICE_WEEKS));
+    }
+    if (!Array.isArray(fs.standings) || !fs.standings.length) {
+      fs.standings = JSON.parse(JSON.stringify(DEFAULT_FALL_2026_STANDINGS));
+    }
+    if (!fs.opponents || typeof fs.opponents !== 'object') fs.opponents = {};
+    const defOpps = buildDefaultFall2026Opponents(data.opponents);
+    Object.keys(defOpps).forEach(oppName => {
+      if (!fs.opponents[oppName]) fs.opponents[oppName] = defOpps[oppName];
+    });
+    DEFAULT_FALL_2026_MATCHES.forEach(dm => {
+      const exists = (data.leagueMatches || []).some(m => {
+        if ((m.seasonId || DEFAULT_SEASON_ID) !== fallId) return false;
+        if (m.matchDate !== dm.matchDate) return false;
+        const t1 = (m.homeTeam || '').toLowerCase();
+        const t2 = (m.awayTeam || '').toLowerCase();
+        const opp = dm.awayTeam.toLowerCase();
+        return t1 === opp || t2 === opp;
+      });
+      if (!exists) {
+        const clone = JSON.parse(JSON.stringify(dm));
+        clone.seasonId = fallId;
+        data.leagueMatches.push(clone);
+      }
+    });
+    data.fall2026DataSeeded = true;
+  }
 
   // Normalize all other seasons
   Object.keys(data.seasons).forEach(sid => {
@@ -3483,6 +3592,8 @@ function renderScores() {
   document.getElementById('stat-rate').textContent    = total ? Math.round(wins / total * 100) + '%' : '—';
   document.getElementById('stat-sessions').textContent = getSeasonPracticeSessions().length;
 
+  renderDivisionStandings();
+
   if (!total) {
     container.innerHTML = '<div class="empty-state"><div class="empty-icon">🎾</div><div class="empty-title">No matches recorded yet</div><div class="empty-sub">Use "+ Add League Match" or "+ Import USTA Match" above to record results</div></div>';
     return;
@@ -3499,13 +3610,15 @@ function renderScores() {
     var theirWins = weAreHome ? (match.awayWins || 0) : (match.homeWins || 0);
     var won       = ourWins > theirWins;
     var opponent  = weAreHome ? match.awayTeam : match.homeTeam;
+    var lines     = match.lines || [];
 
     var card = '<div class="match-preview" style="margin-bottom:16px">';
     card += '<div class="match-preview-header">';
     card += '<div>';
-    card += '<div style="font-weight:600;font-size:14px">vs ' + esc(opponent) + '</div>';
+    card += '<div style="font-weight:600;font-size:14px">vs <button class="scout-team-btn" style="font-size:14px;font-weight:600" data-team="' + esc(opponent) + '" onclick="openScoutingModal(this.dataset.team)">' + esc(opponent) + '</button></div>';
     card += '<div style="font-size:12px;color:var(--text-muted);margin-top:2px">' + esc(match.matchDate || '') +
-            ' · <span class="schedule-ha-badge ' + (weAreHome ? 'home' : 'away') + '" style="font-size:10px;padding:2px 7px">' + (weAreHome ? 'HOME' : 'AWAY') + '</span></div>';
+            ' · <span class="schedule-ha-badge ' + (weAreHome ? 'home' : 'away') + '" style="font-size:10px;padding:2px 7px">' + (weAreHome ? 'HOME' : 'AWAY') + '</span>' +
+            (match.confirmed ? ' · <span style="font-size:11px;color:var(--success)">Confirmed</span>' : '') + '</div>';
     card += '</div>';
     card += '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">';
     card += '<span style="font-family:var(--font-mono,monospace);font-size:20px;font-weight:700">' +
@@ -3518,26 +3631,75 @@ function renderScores() {
     card += '</div>';
     card += '</div>';
 
-    card += '<div class="preview-line-hdr"><span>Line</span><span>' + esc(match.homeTeam) + '</span><span>' + esc(match.awayTeam) + '</span><span>Sets</span></div>';
-    (match.lines || []).forEach(function(line) {
-      var label   = line.lineNum + (line.type === 'Singles' ? 'S' : 'D');
-      var homeStr = (line.homePlayers || []).join(' / ');
-      var awayStr = (line.awayPlayers || []).join(' / ');
-      var setsStr = (line.sets || []).map(function(s) { return s.home + '-' + s.away; }).join(' ');
-      if (line.status && line.status !== 'Completed') {
-        setsStr = (setsStr ? setsStr + ' ' : '') + '(' + line.status + ')';
-      }
-      var hw = line.winner === 'home';
-      card += '<div class="preview-line-grid">';
-      card += '<span style="font-family:var(--font-mono,monospace);font-size:11px;color:var(--text-dim)">' + esc(label) + '</span>';
-      card += '<span style="font-weight:' + (hw ? '600' : '400') + ';color:' + (hw ? 'var(--text)' : 'var(--text-muted)') + '">' + esc(homeStr) + (hw ? ' <span style="color:var(--success);font-size:11px;font-weight:700">W</span>' : '') + '</span>';
-      card += '<span style="font-weight:' + (!hw ? '600' : '400') + ';color:' + (!hw ? 'var(--text)' : 'var(--text-muted)') + '">' + esc(awayStr) + (!hw ? ' <span style="color:var(--success);font-size:11px;font-weight:700">W</span>' : '') + '</span>';
-      card += '<span style="font-family:var(--font-mono,monospace);font-size:12px">' + esc(setsStr) + '</span>';
-      card += '</div>';
-    });
+    if (lines.length) {
+      card += '<div class="preview-line-hdr"><span>Line</span><span>' + esc(match.homeTeam) + '</span><span>' + esc(match.awayTeam) + '</span><span>Sets</span></div>';
+      lines.forEach(function(line) {
+        var label   = line.lineNum + (line.type === 'Singles' ? 'S' : 'D');
+        var homeStr = (line.homePlayers || []).join(' / ');
+        var awayStr = (line.awayPlayers || []).join(' / ');
+        var setsStr = (line.sets || []).map(function(s) { return s.home + '-' + s.away; }).join(' ');
+        if (line.status && line.status !== 'Completed') {
+          setsStr = (setsStr ? setsStr + ' ' : '') + '(' + line.status + ')';
+        }
+        var hw = line.winner === 'home';
+        card += '<div class="preview-line-grid">';
+        card += '<span style="font-family:var(--font-mono,monospace);font-size:11px;color:var(--text-dim)">' + esc(label) + '</span>';
+        card += '<span style="font-weight:' + (hw ? '600' : '400') + ';color:' + (hw ? 'var(--text)' : 'var(--text-muted)') + '">' + esc(homeStr) + (hw ? ' <span style="color:var(--success);font-size:11px;font-weight:700">W</span>' : '') + '</span>';
+        card += '<span style="font-weight:' + (!hw ? '600' : '400') + ';color:' + (!hw ? 'var(--text)' : 'var(--text-muted)') + '">' + esc(awayStr) + (!hw ? ' <span style="color:var(--success);font-size:11px;font-weight:700">W</span>' : '') + '</span>';
+        card += '<span style="font-family:var(--font-mono,monospace);font-size:12px">' + esc(setsStr) + '</span>';
+        card += '</div>';
+      });
+    } else {
+      card += '<div style="padding:10px 14px;font-size:12px;color:var(--text-dim);border-top:1px solid var(--border)">Team score recorded — click <strong>Edit</strong> or <strong>+ Import USTA Match</strong> to add line-by-line player scores.</div>';
+    }
     card += '</div>';
     return card;
   }).join('');
+}
+
+function renderDivisionStandings() {
+  const wrap = document.getElementById('division-standings-wrap');
+  if (!wrap || !appData) return;
+  const s = getSeason();
+  const rows = (s && Array.isArray(s.standings)) ? s.standings : [];
+  if (!rows.length) { wrap.innerHTML = ''; return; }
+
+  let html = '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;flex-wrap:wrap;gap:6px">' +
+    '<div style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)">Division Standings · ' + esc(s.name) + '</div>' +
+    (s.facility ? '<div style="font-size:11px;color:var(--text-dim)">📍 ' + esc(s.facility) + '</div>' : '') +
+  '</div>';
+
+  html += '<div class="card" style="padding:0;overflow-x:auto">' +
+    '<table style="width:100%;border-collapse:collapse;font-size:12px;min-width:560px">' +
+      '<thead><tr style="border-bottom:1px solid var(--border);background:var(--surface2);color:var(--text-dim);font-size:10px;letter-spacing:.06em;text-transform:uppercase">' +
+        '<th style="text-align:left;padding:10px 12px">#</th>' +
+        '<th style="text-align:left;padding:10px 12px">Team</th>' +
+        '<th style="text-align:center;padding:10px 8px">W-L</th>' +
+        '<th style="text-align:center;padding:10px 8px">Indiv</th>' +
+        '<th style="text-align:center;padding:10px 8px">Sets</th>' +
+        '<th style="text-align:center;padding:10px 8px">Games</th>' +
+        '<th style="text-align:right;padding:10px 12px">Games %</th>' +
+      '</tr></thead><tbody>';
+
+  rows.forEach((r, idx) => {
+    const isUs = isOurTeamName(r.team);
+    const rowBg = isUs ? 'background:rgba(42,107,74,0.08);font-weight:600;' : '';
+    const teamCell = isUs
+      ? '<span style="color:var(--accent)">' + esc(r.team) + '</span>'
+      : '<button class="scout-team-btn" style="font-size:12px" data-team="' + esc(r.team) + '" onclick="openScoutingModal(this.dataset.team)">' + esc(r.team) + '</button>';
+    html += '<tr style="border-bottom:1px solid var(--border);' + rowBg + '">' +
+      '<td style="padding:9px 12px;font-family:var(--font-mono,monospace);color:var(--text-dim)">' + (idx + 1) + '</td>' +
+      '<td style="padding:9px 12px">' + teamCell + '</td>' +
+      '<td style="padding:9px 8px;text-align:center;font-family:var(--font-mono,monospace);font-weight:600">' + r.wins + '–' + r.losses + '</td>' +
+      '<td style="padding:9px 8px;text-align:center;font-family:var(--font-mono,monospace);color:var(--text-muted)">' + r.indivW + '–' + r.indivL + '</td>' +
+      '<td style="padding:9px 8px;text-align:center;font-family:var(--font-mono,monospace);color:var(--text-muted)">' + r.setsW + '–' + r.setsL + '</td>' +
+      '<td style="padding:9px 8px;text-align:center;font-family:var(--font-mono,monospace);color:var(--text-muted)">' + r.gamesW + '–' + r.gamesL + '</td>' +
+      '<td style="padding:9px 12px;text-align:right;font-family:var(--font-mono,monospace)">' + esc(r.gamesPct || '') + '</td>' +
+    '</tr>';
+  });
+
+  html += '</tbody></table></div>';
+  wrap.innerHTML = html;
 }
 
 // ── Delete legacy match results ──
@@ -6147,17 +6309,21 @@ async function saveLeagueMatch() {
   if (!_parsedLeagueMatch.id) _parsedLeagueMatch.id = generateId('lm');
   _parsedLeagueMatch.seasonId = currentSeasonId;
 
+  var ph = (_parsedLeagueMatch.homeTeam || '').trim().toLowerCase();
+  var pa = (_parsedLeagueMatch.awayTeam || '').trim().toLowerCase();
   var dup = appData.leagueMatches.find(function(m) {
-    return getRecordSeasonId(m) === currentSeasonId &&
-           m.homeTeam === _parsedLeagueMatch.homeTeam &&
-           m.awayTeam === _parsedLeagueMatch.awayTeam &&
-           m.matchDate === _parsedLeagueMatch.matchDate;
+    if (getRecordSeasonId(m) !== currentSeasonId || m.matchDate !== _parsedLeagueMatch.matchDate) return false;
+    var mh = (m.homeTeam || '').trim().toLowerCase();
+    var ma = (m.awayTeam || '').trim().toLowerCase();
+    return (mh === ph && ma === pa) || (mh === pa && ma === ph);
   });
   if (dup) {
-    if (!confirm('A match with these teams and date already exists in this season. Replace it?')) return;
+    var hasExistingLines = Array.isArray(dup.lines) && dup.lines.length > 0;
+    if (hasExistingLines && !confirm('A match with these teams and date already exists in this season. Replace it?')) return;
     _parsedLeagueMatch.id = dup.id;
     appData.leagueMatches.splice(appData.leagueMatches.indexOf(dup), 1);
   }
+  delete _parsedLeagueMatch.summaryOnly;
   appData.leagueMatches.unshift(_parsedLeagueMatch);
   await persistData();
   showToast('Match saved!');
