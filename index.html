@@ -1330,7 +1330,7 @@
 <div id="login-screen" style="display:none">
   <div class="login-logo">Team HQ · Authorized Access</div>
   <h1 class="login-title">Baseline Authority</h1>
-  <p class="login-subtitle">USTA Spring Adult 18+ · Austin, TX</p>
+  <p class="login-subtitle">USTA Adult League · Austin, TX</p>
 
   <div class="login-card">
     <label class="login-label" for="passcode-input">Access Code</label>
@@ -1938,6 +1938,7 @@ Away Player 1 / Away Player 2
 // ══════════════════════════════════════
 const STORAGE_KEY = 'baseline-authority-data';
 const DEFAULT_SEASON_ID = 'spring-2026';
+const FALL_2026_SEASON_ID = '2026-fall';
 
 let _suppressSaveErrors = false;
 let _toastTimer = null;
@@ -2163,6 +2164,39 @@ function buildDefaultSpringSeason() {
   };
 }
 
+function buildDefaultFall2026Season(springSeason, springRosterPrefs) {
+  const srcRoster = (springSeason && Array.isArray(springSeason.roster) && springSeason.roster.length)
+    ? springSeason.roster : ROSTER;
+  const prefsSrc = springRosterPrefs || {};
+  const clonedRoster = [];
+  const clonedPrefs = {};
+  srcRoster.forEach(p => {
+    const pref = prefsSrc[p.name] || p.pref || 'both';
+    clonedRoster.push({ name: p.name, ntrp: Number(p.ntrp || 4.0), pref });
+    clonedPrefs[p.name] = pref;
+  });
+  return {
+    id: FALL_2026_SEASON_ID,
+    name: '2026 Fall',
+    subtitle: 'USTA Fall Adult 18+ · 2026',
+    teamName: 'Baseline Authority',
+    status: 'active',
+    lineFormat: { singles: 2, doubles: 3 },
+    roster: clonedRoster,
+    schedule: [],
+    noMatchDates: [],
+    practiceWeeks: [],
+    playerLines: [],
+    matchLineups: {},
+    lineupConfirmations: {},
+    rosterPrefs: clonedPrefs,
+    opponents: {},
+    availability: {},
+    practiceAvailability: {},
+    createdAt: '2026-08-01T00:00:00.000Z'
+  };
+}
+
 function mergeDefaults(data) {
   if (!data || typeof data !== 'object') data = {};
   if (!data.playerLines || !data.playerLines.length)
@@ -2299,6 +2333,17 @@ function mergeDefaults(data) {
     if (!Array.isArray(sp.practiceWeeks)) sp.practiceWeeks = def.practiceWeeks;
   }
 
+  // Seed '2026 Fall' (2S/3D, all Spring 2026 players cloned) if not already present
+  const existingFallId = Object.keys(data.seasons).find(sid => {
+    const s = data.seasons[sid];
+    return sid === FALL_2026_SEASON_ID || sid === 'fall-2026' ||
+      (s && typeof s.name === 'string' && /fall\s*2026|2026\s*fall/i.test(s.name));
+  });
+  if (!existingFallId) {
+    data.seasons[FALL_2026_SEASON_ID] = buildDefaultFall2026Season(data.seasons[DEFAULT_SEASON_ID], data.rosterPrefs);
+  }
+  const fallId = existingFallId || FALL_2026_SEASON_ID;
+
   // Normalize all other seasons
   Object.keys(data.seasons).forEach(sid => {
     const s = data.seasons[sid];
@@ -2323,8 +2368,12 @@ function mergeDefaults(data) {
     }
   });
 
+  if (!data.fall2026DefaultApplied && data.seasons[fallId]) {
+    data.activeSeasonId = fallId;
+    data.fall2026DefaultApplied = true;
+  }
   if (!data.activeSeasonId || !data.seasons[data.activeSeasonId]) {
-    data.activeSeasonId = DEFAULT_SEASON_ID;
+    data.activeSeasonId = data.seasons[fallId] ? fallId : DEFAULT_SEASON_ID;
   }
 
   ensureRecordIds(data);
