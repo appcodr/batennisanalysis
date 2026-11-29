@@ -2168,15 +2168,15 @@ function buildDefaultSpringSeason() {
 }
 
 const DEFAULT_FALL_2026_SCHEDULE = [
-  { id:'1012147686', date:'2026-09-13', time:'1:00 PM', home:'Net Warriors 4.0',   away:'Baseline Authority', homeCapt:'',               awayCapt:'Elan Vasudevan', venue:'Away (Net Warriors 4.0)',          isBye:false },
-  { id:'f26-0920', date:'2026-09-20', time:'TBD', home:'Baseline Authority', away:'Serves You Right',   homeCapt:'Elan Vasudevan', awayCapt:'Mark Weber',  venue:"Old Settler's Park Tennis Courts", isBye:false },
-  { id:'f26-0927', date:'2026-09-27', time:'TBD', home:'Baseline Authority', away:'Wilco Warriors',     homeCapt:'Elan Vasudevan', awayCapt:'Brian Winans',venue:"Old Settler's Park Tennis Courts", isBye:false },
-  { id:'f26-1004', date:'2026-10-04', time:'TBD', home:'Baseline Authority', away:'RP Ballers',         homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
-  { id:'f26-1011', date:'2026-10-11', time:'TBD', home:'Baseline Authority', away:'Tennis Baggage 4.0', homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
-  { id:'f26-1018', date:'2026-10-18', time:'TBD', home:'Baseline Authority', away:'Eyes of Texas',      homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
-  { id:'f26-1025', date:'2026-10-25', time:'TBD', home:'Baseline Authority', away:'Courtyard 4.0 F26',  homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
-  { id:'f26-1101', date:'2026-11-01', time:'TBD', home:'Baseline Authority', away:'Tasteful Tweeners',  homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
-  { id:'f26-1115', date:'2026-11-15', time:'TBD', home:'Baseline Authority', away:'Balcones Breakers',  homeCapt:'Elan Vasudevan', awayCapt:'Casey Bell',  venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'1012147686', date:'2026-09-13', time:'1:00 PM',  home:'Net Warriors 4.0',   away:'Baseline Authority', homeCapt:'',               awayCapt:'Elan Vasudevan', venue:'Away (Net Warriors 4.0)',          isBye:false },
+  { id:'1012147692', date:'2026-09-20', time:'12:00 PM', home:'Baseline Authority', away:'Serves You Right',   homeCapt:'Elan Vasudevan', awayCapt:'Mark Weber',     venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'1012147698', date:'2026-09-27', time:'2:00 PM',  home:'Baseline Authority', away:'Wilco Warriors',     homeCapt:'Elan Vasudevan', awayCapt:'Brian Winans',   venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-1004',   date:'2026-10-04', time:'12:00 PM', home:'RP Ballers',         away:'Baseline Authority', homeCapt:'',               awayCapt:'Elan Vasudevan', venue:'Away (RP Ballers · played 10/24)', isBye:false },
+  { id:'1012147710', date:'2026-10-11', time:'2:00 PM',  home:'Baseline Authority', away:'Tennis Baggage 4.0', homeCapt:'Elan Vasudevan', awayCapt:'Rory Reeve',     venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'1012147715', date:'2026-10-18', time:'12:00 PM', home:'Eyes of Texas',      away:'Baseline Authority', homeCapt:'',               awayCapt:'Elan Vasudevan', venue:'Away (Eyes of Texas)',             isBye:false },
+  { id:'1012147719', date:'2026-10-25', time:'2:00 PM',  home:'Courtyard 4.0 F26',  away:'Baseline Authority', homeCapt:'',               awayCapt:'Elan Vasudevan', venue:'Away (Courtyard 4.0 F26)',         isBye:false },
+  { id:'1012147723', date:'2026-11-01', time:'12:00 PM', home:'Baseline Authority', away:'Tasteful Tweeners',  homeCapt:'Elan Vasudevan', awayCapt:'Ningwei Li',     venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'f26-1115',   date:'2026-11-15', time:'TBD',      home:'Baseline Authority', away:'Balcones Breakers',  homeCapt:'Elan Vasudevan', awayCapt:'Casey Bell',     venue:"Old Settler's Park Tennis Courts", isBye:false },
 ];
 
 const DEFAULT_FALL_2026_PRACTICE_WEEKS = [
@@ -2206,56 +2206,135 @@ const DEFAULT_FALL_2026_STANDINGS = [
 ];
 
 const FALL_2026_EXTRA_PLAYERS = [
-  { name: 'Gilbert Onyenwezi', ntrp: 4.0, pref: 'singles' },
-  { name: 'Larry Bibb',        ntrp: 4.0, pref: 'doubles' },
-  { name: 'Pavan Pawar',       ntrp: 4.0, pref: 'doubles' },
-];
-
-const FALL_2026_NET_WARRIORS_ROSTER = [
-  { name:'Colton Lusson',  ntrp:4.0, watchOut:'1S vs Baseline Authority (9/13)' },
-  { name:'Adam Mathura',   ntrp:4.0, watchOut:'2S vs Baseline Authority (9/13)' },
-  { name:'Kirin Godhwani', ntrp:4.0, watchOut:'1D w/ Michael Mendez (9/13)' },
-  { name:'Michael Mendez', ntrp:4.0, watchOut:'1D w/ Kirin Godhwani (9/13)' },
-  { name:'Erik Tran',      ntrp:4.0, watchOut:'2D w/ Harry Tran (9/13)' },
-  { name:'Harry Tran',     ntrp:4.0, watchOut:'2D w/ Erik Tran (9/13)' },
-  { name:'Michael Wood',   ntrp:4.0, watchOut:'3D w/ Paul Herbst (9/13)' },
-  { name:'Paul Herbst',    ntrp:4.0, watchOut:'3D w/ Michael Wood (9/13)' },
-];
-
-const FALL_2026_M1_LINES = [
-  { lineNum:1, type:'Singles', homePlayers:['Colton Lusson'],                    awayPlayers:['Gilbert Onyenwezi'],                 sets:[{home:6,away:7},{home:6,away:2},{home:1,away:0}], winner:'home', status:'Completed' },
-  { lineNum:2, type:'Singles', homePlayers:['Adam Mathura'],                     awayPlayers:['Rohith Chinnaswamy'],                sets:[{home:2,away:6},{home:0,away:6}],                 winner:'away', status:'Completed' },
-  { lineNum:1, type:'Doubles', homePlayers:['Kirin Godhwani','Michael Mendez'],  awayPlayers:['Elan Vasudevan','Samir Modi'],       sets:[{home:7,away:6},{home:6,away:2}],                 winner:'home', status:'Completed' },
-  { lineNum:2, type:'Doubles', homePlayers:['Erik Tran','Harry Tran'],           awayPlayers:['Larry Bibb','Philip Bramson'],       sets:[{home:6,away:3},{home:6,away:2}],                 winner:'home', status:'Completed' },
-  { lineNum:3, type:'Doubles', homePlayers:['Michael Wood','Paul Herbst'],       awayPlayers:['Jim Caldwell','Pavan Pawar'],        sets:[{home:6,away:4},{home:6,away:4}],                 winner:'home', status:'Completed' },
+  { name: 'Casey Conlon',      ntrp: 4.0, pref: 'doubles' },
+  { name: 'William W Utt',     ntrp: 4.0, pref: 'doubles' },
 ];
 
 const DEFAULT_FALL_2026_MATCHES = [
-  { id:'lm_f26_0913_netwarriors', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-13', homeTeam:'Net Warriors 4.0',   awayTeam:'Baseline Authority', homeWins:4, awayWins:1, lines:JSON.parse(JSON.stringify(FALL_2026_M1_LINES)), confirmed:true },
-  { id:'lm_f26_0920_servesyou',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-20', homeTeam:'Baseline Authority', awayTeam:'Serves You Right',   homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
-  { id:'lm_f26_0927_wilco',       seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-27', homeTeam:'Baseline Authority', awayTeam:'Wilco Warriors',     homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
-  { id:'lm_f26_1004_rpballers',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-04', homeTeam:'Baseline Authority', awayTeam:'RP Ballers',         homeWins:2, awayWins:3, lines:[], summaryOnly:true, confirmed:true },
-  { id:'lm_f26_1011_baggage',     seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-11', homeTeam:'Baseline Authority', awayTeam:'Tennis Baggage 4.0', homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
-  { id:'lm_f26_1018_eyesoftexas', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-18', homeTeam:'Baseline Authority', awayTeam:'Eyes of Texas',      homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
-  { id:'lm_f26_1025_courtyard',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-25', homeTeam:'Baseline Authority', awayTeam:'Courtyard 4.0 F26',  homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
-  { id:'lm_f26_1101_tweeners',    seasonId:FALL_2026_SEASON_ID, matchDate:'2026-11-01', homeTeam:'Baseline Authority', awayTeam:'Tasteful Tweeners',  homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
+  {
+    id:'lm_f26_0913_netwarriors', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-13',
+    homeTeam:'Net Warriors 4.0', awayTeam:'Baseline Authority', homeWins:4, awayWins:1, confirmed:true,
+    lines:[
+      { lineNum:1, type:'Singles', homePlayers:['Colton Lusson'],                   awayPlayers:['Gilbert Onyenwezi'],                sets:[{home:6,away:7},{home:6,away:2},{home:1,away:0}], winner:'home', status:'Completed' },
+      { lineNum:2, type:'Singles', homePlayers:['Adam Mathura'],                    awayPlayers:['Rohith Chinnaswamy'],               sets:[{home:2,away:6},{home:0,away:6}],                 winner:'away', status:'Completed' },
+      { lineNum:1, type:'Doubles', homePlayers:['Kirin Godhwani','Michael Mendez'], awayPlayers:['Elan Vasudevan','Samir Modi'],      sets:[{home:7,away:6},{home:6,away:2}],                 winner:'home', status:'Completed' },
+      { lineNum:2, type:'Doubles', homePlayers:['Erik Tran','Harry Tran'],          awayPlayers:['Larry Bibb','Philip Bramson'],      sets:[{home:6,away:3},{home:6,away:2}],                 winner:'home', status:'Completed' },
+      { lineNum:3, type:'Doubles', homePlayers:['Michael Wood','Paul Herbst'],      awayPlayers:['Jim Caldwell','Pavan Pawar'],       sets:[{home:6,away:4},{home:6,away:4}],                 winner:'home', status:'Completed' },
+    ]
+  },
+  {
+    id:'lm_f26_0920_servesyou', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-20',
+    homeTeam:'Baseline Authority', awayTeam:'Serves You Right', homeWins:3, awayWins:2, confirmed:true,
+    lines:[
+      { lineNum:1, type:'Singles', homePlayers:['Rohith Chinnaswamy'],                 awayPlayers:['Nick Rodriguez'],                sets:[{home:6,away:1},{home:6,away:2}],                 winner:'home', status:'Completed' },
+      { lineNum:2, type:'Singles', homePlayers:['Cade Thompson'],                      awayPlayers:['Michael Davis'],                 sets:[{home:2,away:6},{home:4,away:6}],                 winner:'away', status:'Completed' },
+      { lineNum:1, type:'Doubles', homePlayers:['Gilbert Onyenwezi','Larry Bibb'],     awayPlayers:['Kreg Pearson','Jonathan Hein'],  sets:[{home:4,away:6},{home:3,away:6}],                 winner:'away', status:'Completed' },
+      { lineNum:2, type:'Doubles', homePlayers:['Jean-Marie Kokou-Abi','Philip Bramson'], awayPlayers:['Vince Rodriguez','Alex Ran'], sets:[{home:7,away:5},{home:6,away:4}],                 winner:'home', status:'Completed' },
+      { lineNum:3, type:'Doubles', homePlayers:['Elan Vasudevan','Jim Caldwell'],      awayPlayers:['Tom Thornton','William Herridge'], sets:[{home:6,away:2},{home:3,away:6},{home:1,away:0}], winner:'home', status:'Completed' },
+    ]
+  },
+  {
+    id:'lm_f26_0927_wilco', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-27',
+    homeTeam:'Baseline Authority', awayTeam:'Wilco Warriors', homeWins:3, awayWins:2, confirmed:true,
+    lines:[
+      { lineNum:1, type:'Singles', homePlayers:['Cade Thompson'],                      awayPlayers:['Brian Winans'],                  sets:[{home:7,away:5},{home:6,away:4}],                 winner:'home', status:'Completed' },
+      { lineNum:2, type:'Singles', homePlayers:['Rohith Chinnaswamy'],                 awayPlayers:['Gary Smithee'],                  sets:[{home:6,away:0},{home:6,away:0}],                 winner:'home', status:'Completed' },
+      { lineNum:1, type:'Doubles', homePlayers:['Brad Jackson','Gilbert Onyenwezi'],   awayPlayers:['John Ratcliff','Hugh Landes'],   sets:[{home:6,away:0},{home:4,away:6},{home:1,away:0}], winner:'home', status:'Completed' },
+      { lineNum:2, type:'Doubles', homePlayers:['Brahma Thodati','Jean-Marie Kokou-Abi'], awayPlayers:['Nhan Tran','My Nguyen'],      sets:[{home:1,away:6},{home:4,away:6}],                 winner:'away', status:'Completed' },
+      { lineNum:3, type:'Doubles', homePlayers:['Casey Conlon','William W Utt'],       awayPlayers:['Carlos Muniz','Brett Laine'],    sets:[{home:3,away:6},{home:2,away:6}],                 winner:'away', status:'Completed' },
+    ]
+  },
+  {
+    id:'lm_f26_1004_rpballers', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-04',
+    homeTeam:'RP Ballers', awayTeam:'Baseline Authority', homeWins:3, awayWins:2, confirmed:true,
+    lines:[
+      { lineNum:1, type:'Singles', homePlayers:['Colin Hunter (DQ)'],              awayPlayers:['Rohith Chinnaswamy'],                sets:[{home:6,away:1},{home:6,away:1}],                 winner:'home', status:'Completed' },
+      { lineNum:2, type:'Singles', homePlayers:['Ezra Loh'],                       awayPlayers:['Brad Jackson'],                      sets:[{home:2,away:6},{home:2,away:6}],                 winner:'away', status:'Completed' },
+      { lineNum:1, type:'Doubles', homePlayers:['Kent Hunter','Chad Hawk'],        awayPlayers:['Cade Thompson','Brahma Thodati'],    sets:[{home:6,away:2},{home:4,away:6},{home:1,away:0}], winner:'home', status:'Completed' },
+      { lineNum:2, type:'Doubles', homePlayers:['Todd Rumaner','Mason Rumaner'],   awayPlayers:['Samir Modi','Casey Conlon'],         sets:[{home:6,away:2},{home:6,away:3}],                 winner:'home', status:'Completed' },
+      { lineNum:3, type:'Doubles', homePlayers:['David Hafner','Prashanth Rao'],   awayPlayers:['Jean-Marie Kokou-Abi','Larry Bibb'], sets:[{home:7,away:6},{home:2,away:6},{home:0,away:1}], winner:'away', status:'Completed' },
+    ]
+  },
+  {
+    id:'lm_f26_1011_baggage', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-11',
+    homeTeam:'Baseline Authority', awayTeam:'Tennis Baggage 4.0', homeWins:3, awayWins:2, confirmed:true,
+    lines:[
+      { lineNum:1, type:'Singles', homePlayers:['Gilbert Onyenwezi'],              awayPlayers:['Suleman Khatri'],                    sets:[{home:7,away:5},{home:6,away:4}],                 winner:'home', status:'Completed' },
+      { lineNum:2, type:'Singles', homePlayers:['Rohith Chinnaswamy'],             awayPlayers:['Vijay Ganji'],                       sets:[{home:6,away:0},{home:6,away:1}],                 winner:'home', status:'Completed' },
+      { lineNum:1, type:'Doubles', homePlayers:['Brahma Thodati','Larry Bibb'],    awayPlayers:['Leo Guzman','Arif Saikat'],          sets:[{home:6,away:2},{home:6,away:7},{home:0,away:1}], winner:'away', status:'Completed' },
+      { lineNum:2, type:'Doubles', homePlayers:['Casey Conlon','Samir Modi'],      awayPlayers:['Jimmy Blanton','RICARDO Rossi NETO'], sets:[{home:6,away:7},{home:6,away:1},{home:1,away:0}], winner:'home', status:'Completed' },
+      { lineNum:3, type:'Doubles', homePlayers:['Jim Caldwell','Pavan Pawar'],     awayPlayers:['Cameron Geertsema','David Soriano'], sets:[{home:6,away:2},{home:3,away:6},{home:0,away:1}], winner:'away', status:'Completed' },
+    ]
+  },
+  {
+    id:'lm_f26_1018_eyesoftexas', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-18',
+    homeTeam:'Eyes of Texas', awayTeam:'Baseline Authority', homeWins:2, awayWins:3, confirmed:true,
+    lines:[
+      { lineNum:1, type:'Singles', homePlayers:['Briton Dailey'],                  awayPlayers:['Gilbert Onyenwezi'],                 sets:[{home:6,away:3},{home:6,away:3}],                 winner:'home', status:'Completed' },
+      { lineNum:2, type:'Singles', homePlayers:['Josh Mueller'],                   awayPlayers:['Brad Jackson'],                      sets:[{home:5,away:7},{home:1,away:6}],                 winner:'away', status:'Completed' },
+      { lineNum:1, type:'Doubles', homePlayers:['Andrew Lowry','Scott Stater'],    awayPlayers:['Brahma Thodati','Larry Bibb'],       sets:[{home:6,away:0},{home:6,away:2}],                 winner:'home', status:'Completed' },
+      { lineNum:2, type:'Doubles', homePlayers:['Adrian Stone','TJ Harais'],       awayPlayers:['Jim Caldwell','Rohith Chinnaswamy'], sets:[{home:6,away:1},{home:4,away:6},{home:0,away:1}], winner:'away', status:'Completed' },
+      { lineNum:3, type:'Doubles', homePlayers:['Louis Cusano','Robin Bellings'],  awayPlayers:['Casey Conlon','William W Utt'],      sets:[{home:2,away:6},{home:5,away:7}],                 winner:'away', status:'Completed' },
+    ]
+  },
+  {
+    id:'lm_f26_1025_courtyard', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-25',
+    homeTeam:'Courtyard 4.0 F26', awayTeam:'Baseline Authority', homeWins:2, awayWins:3, confirmed:true,
+    lines:[
+      { lineNum:1, type:'Singles', homePlayers:['Carrington Bond Mauro'],          awayPlayers:['Gilbert Onyenwezi'],                 sets:[{home:6,away:4},{home:6,away:1}],                 winner:'home', status:'Completed' },
+      { lineNum:2, type:'Singles', homePlayers:['Aaron Green'],                    awayPlayers:['Pavan Pawar'],                       sets:[{home:6,away:1},{home:6,away:1}],                 winner:'home', status:'Completed' },
+      { lineNum:1, type:'Doubles', homePlayers:['Guillermo Leon','L Shawn Wong'],  awayPlayers:['Cade Thompson','Rohith Chinnaswamy'], sets:[{home:2,away:6},{home:2,away:6}],                winner:'away', status:'Completed' },
+      { lineNum:2, type:'Doubles', homePlayers:['Marcus Gwyn','Chris Darmanin'],   awayPlayers:['Brahma Thodati','Elan Vasudevan'],   sets:[{home:3,away:6},{home:6,away:1},{home:0,away:1}], winner:'away', status:'Completed' },
+      { lineNum:3, type:'Doubles', homePlayers:['Christopher Swenson','Scott Crews'], awayPlayers:['Larry Bibb','Samir Modi'],        sets:[{home:3,away:6},{home:4,away:6}],                 winner:'away', status:'Completed' },
+    ]
+  },
+  {
+    id:'lm_f26_1101_tweeners', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-11-01',
+    homeTeam:'Baseline Authority', awayTeam:'Tasteful Tweeners', homeWins:3, awayWins:2, confirmed:true,
+    lines:[
+      { lineNum:1, type:'Singles', homePlayers:['Cade Thompson'],                  awayPlayers:['Chris Kenny'],                       sets:[{home:4,away:6},{home:6,away:7}],                 winner:'away', status:'Completed' },
+      { lineNum:2, type:'Singles', homePlayers:['Rohith Chinnaswamy'],             awayPlayers:['Michael Kinsey'],                    sets:[{home:6,away:0},{home:6,away:3}],                 winner:'home', status:'Completed' },
+      { lineNum:1, type:'Doubles', homePlayers:['Jim Caldwell','Pavan Pawar'],     awayPlayers:['Julio Pena','Brook Bulcha'],         sets:[{home:2,away:6},{home:1,away:6}],                 winner:'away', status:'Completed' },
+      { lineNum:2, type:'Doubles', homePlayers:['Brad Jackson','Philip Bramson'],  awayPlayers:['David Peden','Mario Gonzalez Rosino'], sets:[{home:6,away:2},{home:7,away:6}],               winner:'home', status:'Completed' },
+      { lineNum:3, type:'Doubles', homePlayers:['Casey Conlon','Samir Modi'],      awayPlayers:['John Baker','Parker Galligan'],      sets:[{home:2,away:6},{home:6,away:1},{home:1,away:0}], winner:'home', status:'Completed' },
+    ]
+  },
 ];
+
+function mergeFall2026OpponentRosters(opps) {
+  DEFAULT_FALL_2026_MATCHES.forEach(m => {
+    const weHome = m.homeTeam === 'Baseline Authority';
+    const oppTeam = weHome ? m.awayTeam : m.homeTeam;
+    if (!opps[oppTeam]) opps[oppTeam] = { roster: [], recentScores: [], teamNotes: '' };
+    if (!Array.isArray(opps[oppTeam].roster)) opps[oppTeam].roster = [];
+    const dateTag = (m.matchDate || '').slice(5).replace(/^0/, '').replace(/-0?/, '/');
+    (m.lines || []).forEach(l => {
+      const lbl = l.lineNum + (l.type === 'Singles' ? 'S' : 'D');
+      const oppPlayers = weHome ? (l.awayPlayers || []) : (l.homePlayers || []);
+      oppPlayers.forEach(pName => {
+        const clean = String(pName || '').trim();
+        if (!clean) return;
+        if (!opps[oppTeam].roster.some(r => (r.name || '').toLowerCase() === clean.toLowerCase())) {
+          opps[oppTeam].roster.push({ name: clean, ntrp: 4.0, watchOut: lbl + ' vs Baseline Authority (' + dateTag + ')' });
+        }
+      });
+    });
+  });
+}
 
 function buildDefaultFall2026Opponents(springOpponents) {
   const opps = {};
   DEFAULT_FALL_2026_STANDINGS.forEach(row => {
     if (row.team === 'Baseline Authority') return;
     const prev = springOpponents && springOpponents[row.team];
-    let roster = prev && Array.isArray(prev.roster) ? JSON.parse(JSON.stringify(prev.roster)) : [];
-    if (row.team === 'Net Warriors 4.0' && !roster.length) {
-      roster = JSON.parse(JSON.stringify(FALL_2026_NET_WARRIORS_ROSTER));
-    }
+    const roster = prev && Array.isArray(prev.roster) ? JSON.parse(JSON.stringify(prev.roster)) : [];
     opps[row.team] = {
       roster,
       recentScores: [],
       teamNotes: `Fall 2026 Mens 4.0 Div 1: ${row.wins}-${row.losses} · Indiv ${row.indivW}-${row.indivL} · Sets ${row.setsW}-${row.setsL} · Games ${row.gamesW}-${row.gamesL} (${row.gamesPct})`
     };
   });
+  mergeFall2026OpponentRosters(opps);
   return opps;
 }
 
@@ -2476,7 +2555,7 @@ function mergeDefaults(data) {
         if (m.matchDate !== dm.matchDate) return false;
         const t1 = (m.homeTeam || '').toLowerCase();
         const t2 = (m.awayTeam || '').toLowerCase();
-        const opp = dm.awayTeam.toLowerCase();
+        const opp = (dm.homeTeam === 'Baseline Authority' ? dm.awayTeam : dm.homeTeam).toLowerCase();
         return t1 === opp || t2 === opp;
       });
       if (!exists) {
@@ -2488,10 +2567,13 @@ function mergeDefaults(data) {
     data.fall2026DataSeeded = true;
   }
 
-  // One-time migration for 9/13 Net Warriors 4.0 roster + 3 new Fall 2026 players
-  if (!data.fall2026M1Seeded && data.seasons[fallId]) {
+  // One-time migration for all 8 complete Fall 2026 scorecards, schedule Home/Away/times, opponent rosters & new players
+  if (!data.fall2026All8Seeded && data.seasons[fallId]) {
     const fs = data.seasons[fallId];
-    if (!Array.isArray(fs.roster)) fs.roster = [];
+    if (!Array.isArray(fs.roster) || !fs.roster.length) {
+      const spRoster = (data.seasons[DEFAULT_SEASON_ID] && data.seasons[DEFAULT_SEASON_ID].roster) || ROSTER;
+      fs.roster = spRoster.map(p => ({ name: p.name, ntrp: Number(p.ntrp || 4.0), pref: (data.rosterPrefs && data.rosterPrefs[p.name]) || p.pref || 'both' }));
+    }
     if (!fs.rosterPrefs) fs.rosterPrefs = {};
     FALL_2026_EXTRA_PLAYERS.forEach(ep => {
       if (!fs.roster.some(p => p.name.toLowerCase() === ep.name.toLowerCase())) {
@@ -2500,32 +2582,49 @@ function mergeDefaults(data) {
       }
     });
     if (!fs.opponents) fs.opponents = {};
-    if (!fs.opponents['Net Warriors 4.0']) {
-      fs.opponents['Net Warriors 4.0'] = { roster: [], recentScores: [], teamNotes: '' };
+    mergeFall2026OpponentRosters(fs.opponents);
+    // Update schedule entries that still have placeholder TBD time
+    if (Array.isArray(fs.schedule)) {
+      DEFAULT_FALL_2026_SCHEDULE.forEach(ds => {
+        const existing = fs.schedule.find(m => m.date === ds.date);
+        if (existing && existing.time === 'TBD' && ds.time !== 'TBD') {
+          existing.id = ds.id;
+          existing.time = ds.time;
+          existing.home = ds.home;
+          existing.away = ds.away;
+          existing.homeCapt = ds.homeCapt;
+          existing.awayCapt = ds.awayCapt;
+          existing.venue = ds.venue;
+        }
+      });
     }
-    if (!Array.isArray(fs.opponents['Net Warriors 4.0'].roster) || !fs.opponents['Net Warriors 4.0'].roster.length) {
-      fs.opponents['Net Warriors 4.0'].roster = JSON.parse(JSON.stringify(FALL_2026_NET_WARRIORS_ROSTER));
-    }
-    const m0913Sched = (fs.schedule || []).find(m => m.date === '2026-09-13' && (m.home === 'Net Warriors 4.0' || m.away === 'Net Warriors 4.0'));
-    if (m0913Sched && m0913Sched.time === 'TBD') {
-      m0913Sched.id = '1012147686';
-      m0913Sched.time = '1:00 PM';
-      m0913Sched.home = 'Net Warriors 4.0';
-      m0913Sched.away = 'Baseline Authority';
-      m0913Sched.homeCapt = '';
-      m0913Sched.awayCapt = 'Elan Vasudevan';
-      m0913Sched.venue = 'Away (Net Warriors 4.0)';
-    }
-    const m0913Match = (data.leagueMatches || []).find(m => (m.seasonId || DEFAULT_SEASON_ID) === fallId && m.matchDate === '2026-09-13' && (!m.lines || !m.lines.length));
-    if (m0913Match) {
-      m0913Match.homeTeam = 'Net Warriors 4.0';
-      m0913Match.awayTeam = 'Baseline Authority';
-      m0913Match.homeWins = 4;
-      m0913Match.awayWins = 1;
-      m0913Match.lines = JSON.parse(JSON.stringify(FALL_2026_M1_LINES));
-      delete m0913Match.summaryOnly;
-    }
+    // Upgrade summaryOnly / empty-line matches (or insert missing) for all 8 Fall 2026 scorecards
+    DEFAULT_FALL_2026_MATCHES.forEach(dm => {
+      const opp = (dm.homeTeam === 'Baseline Authority' ? dm.awayTeam : dm.homeTeam).toLowerCase();
+      const existing = (data.leagueMatches || []).find(m => {
+        if ((m.seasonId || DEFAULT_SEASON_ID) !== fallId || m.matchDate !== dm.matchDate) return false;
+        const t1 = (m.homeTeam || '').toLowerCase();
+        const t2 = (m.awayTeam || '').toLowerCase();
+        return t1 === opp || t2 === opp;
+      });
+      if (existing) {
+        if (!Array.isArray(existing.lines) || !existing.lines.length) {
+          existing.homeTeam = dm.homeTeam;
+          existing.awayTeam = dm.awayTeam;
+          existing.homeWins = dm.homeWins;
+          existing.awayWins = dm.awayWins;
+          existing.lines = JSON.parse(JSON.stringify(dm.lines));
+          existing.confirmed = true;
+          delete existing.summaryOnly;
+        }
+      } else {
+        const clone = JSON.parse(JSON.stringify(dm));
+        clone.seasonId = fallId;
+        data.leagueMatches.push(clone);
+      }
+    });
     data.fall2026M1Seeded = true;
+    data.fall2026All8Seeded = true;
   }
 
   // Normalize all other seasons
@@ -5123,8 +5222,8 @@ async function refreshCombos() {
 
 async function refreshAnalysis() {
   const analytics = computeAnalytics({ scope: 'season', source: 'all', format: 'all' });
-  const roster = getSeasonRoster();
   const prefs  = getSeasonRosterPrefs();
+  const roster = analytics.players.map(p => ({ name: p.name, ntrp: Number(p.ntrp || 4.0), pref: prefs[p.name] || p.pref || 'both' }));
   const lines  = getSeasonPlayerLines();
   const lf     = getSeasonLineFormat();
 
