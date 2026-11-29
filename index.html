@@ -2222,8 +2222,16 @@ const FALL_2026_NET_WARRIORS_ROSTER = [
   { name:'Paul Herbst',    ntrp:4.0, watchOut:'3D w/ Michael Wood (9/13)' },
 ];
 
+const FALL_2026_M1_LINES = [
+  { lineNum:1, type:'Singles', homePlayers:['Colton Lusson'],                    awayPlayers:['Gilbert Onyenwezi'],                 sets:[{home:6,away:7},{home:6,away:2},{home:1,away:0}], winner:'home', status:'Completed' },
+  { lineNum:2, type:'Singles', homePlayers:['Adam Mathura'],                     awayPlayers:['Rohith Chinnaswamy'],                sets:[{home:2,away:6},{home:0,away:6}],                 winner:'away', status:'Completed' },
+  { lineNum:1, type:'Doubles', homePlayers:['Kirin Godhwani','Michael Mendez'],  awayPlayers:['Elan Vasudevan','Samir Modi'],       sets:[{home:7,away:6},{home:6,away:2}],                 winner:'home', status:'Completed' },
+  { lineNum:2, type:'Doubles', homePlayers:['Erik Tran','Harry Tran'],           awayPlayers:['Larry Bibb','Philip Bramson'],       sets:[{home:6,away:3},{home:6,away:2}],                 winner:'home', status:'Completed' },
+  { lineNum:3, type:'Doubles', homePlayers:['Michael Wood','Paul Herbst'],       awayPlayers:['Jim Caldwell','Pavan Pawar'],        sets:[{home:6,away:4},{home:6,away:4}],                 winner:'home', status:'Completed' },
+];
+
 const DEFAULT_FALL_2026_MATCHES = [
-  { id:'lm_f26_0913_netwarriors', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-13', homeTeam:'Net Warriors 4.0',   awayTeam:'Baseline Authority', homeWins:4, awayWins:1, lines:[], summaryOnly:true, confirmed:true },
+  { id:'lm_f26_0913_netwarriors', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-13', homeTeam:'Net Warriors 4.0',   awayTeam:'Baseline Authority', homeWins:4, awayWins:1, lines:JSON.parse(JSON.stringify(FALL_2026_M1_LINES)), confirmed:true },
   { id:'lm_f26_0920_servesyou',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-20', homeTeam:'Baseline Authority', awayTeam:'Serves You Right',   homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
   { id:'lm_f26_0927_wilco',       seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-27', homeTeam:'Baseline Authority', awayTeam:'Wilco Warriors',     homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
   { id:'lm_f26_1004_rpballers',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-04', homeTeam:'Baseline Authority', awayTeam:'RP Ballers',         homeWins:2, awayWins:3, lines:[], summaryOnly:true, confirmed:true },
@@ -2508,12 +2516,14 @@ function mergeDefaults(data) {
       m0913Sched.awayCapt = 'Elan Vasudevan';
       m0913Sched.venue = 'Away (Net Warriors 4.0)';
     }
-    const m0913Match = (data.leagueMatches || []).find(m => (m.seasonId || DEFAULT_SEASON_ID) === fallId && m.matchDate === '2026-09-13' && m.summaryOnly);
-    if (m0913Match && m0913Match.homeTeam === 'Baseline Authority') {
+    const m0913Match = (data.leagueMatches || []).find(m => (m.seasonId || DEFAULT_SEASON_ID) === fallId && m.matchDate === '2026-09-13' && (!m.lines || !m.lines.length));
+    if (m0913Match) {
       m0913Match.homeTeam = 'Net Warriors 4.0';
       m0913Match.awayTeam = 'Baseline Authority';
       m0913Match.homeWins = 4;
       m0913Match.awayWins = 1;
+      m0913Match.lines = JSON.parse(JSON.stringify(FALL_2026_M1_LINES));
+      delete m0913Match.summaryOnly;
     }
     data.fall2026M1Seeded = true;
   }
