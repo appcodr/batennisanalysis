@@ -2168,7 +2168,7 @@ function buildDefaultSpringSeason() {
 }
 
 const DEFAULT_FALL_2026_SCHEDULE = [
-  { id:'f26-0913', date:'2026-09-13', time:'TBD', home:'Baseline Authority', away:'Net Warriors 4.0',   homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
+  { id:'1012147686', date:'2026-09-13', time:'1:00 PM', home:'Net Warriors 4.0',   away:'Baseline Authority', homeCapt:'',               awayCapt:'Elan Vasudevan', venue:'Away (Net Warriors 4.0)',          isBye:false },
   { id:'f26-0920', date:'2026-09-20', time:'TBD', home:'Baseline Authority', away:'Serves You Right',   homeCapt:'Elan Vasudevan', awayCapt:'Mark Weber',  venue:"Old Settler's Park Tennis Courts", isBye:false },
   { id:'f26-0927', date:'2026-09-27', time:'TBD', home:'Baseline Authority', away:'Wilco Warriors',     homeCapt:'Elan Vasudevan', awayCapt:'Brian Winans',venue:"Old Settler's Park Tennis Courts", isBye:false },
   { id:'f26-1004', date:'2026-10-04', time:'TBD', home:'Baseline Authority', away:'RP Ballers',         homeCapt:'Elan Vasudevan', awayCapt:'',            venue:"Old Settler's Park Tennis Courts", isBye:false },
@@ -2205,8 +2205,25 @@ const DEFAULT_FALL_2026_STANDINGS = [
   { team:'Balcones Breakers',  wins:1, losses:5, indivW:9,  indivL:21, setsW:23, setsL:45, gamesW:225, gamesL:316, gamesPct:'40.26%' },
 ];
 
+const FALL_2026_EXTRA_PLAYERS = [
+  { name: 'Gilbert Onyenwezi', ntrp: 4.0, pref: 'singles' },
+  { name: 'Larry Bibb',        ntrp: 4.0, pref: 'doubles' },
+  { name: 'Pavan Pawar',       ntrp: 4.0, pref: 'doubles' },
+];
+
+const FALL_2026_NET_WARRIORS_ROSTER = [
+  { name:'Colton Lusson',  ntrp:4.0, watchOut:'1S vs Baseline Authority (9/13)' },
+  { name:'Adam Mathura',   ntrp:4.0, watchOut:'2S vs Baseline Authority (9/13)' },
+  { name:'Kirin Godhwani', ntrp:4.0, watchOut:'1D w/ Michael Mendez (9/13)' },
+  { name:'Michael Mendez', ntrp:4.0, watchOut:'1D w/ Kirin Godhwani (9/13)' },
+  { name:'Erik Tran',      ntrp:4.0, watchOut:'2D w/ Harry Tran (9/13)' },
+  { name:'Harry Tran',     ntrp:4.0, watchOut:'2D w/ Erik Tran (9/13)' },
+  { name:'Michael Wood',   ntrp:4.0, watchOut:'3D w/ Paul Herbst (9/13)' },
+  { name:'Paul Herbst',    ntrp:4.0, watchOut:'3D w/ Michael Wood (9/13)' },
+];
+
 const DEFAULT_FALL_2026_MATCHES = [
-  { id:'lm_f26_0913_netwarriors', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-13', homeTeam:'Baseline Authority', awayTeam:'Net Warriors 4.0',   homeWins:1, awayWins:4, lines:[], summaryOnly:true, confirmed:true },
+  { id:'lm_f26_0913_netwarriors', seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-13', homeTeam:'Net Warriors 4.0',   awayTeam:'Baseline Authority', homeWins:4, awayWins:1, lines:[], summaryOnly:true, confirmed:true },
   { id:'lm_f26_0920_servesyou',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-20', homeTeam:'Baseline Authority', awayTeam:'Serves You Right',   homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
   { id:'lm_f26_0927_wilco',       seasonId:FALL_2026_SEASON_ID, matchDate:'2026-09-27', homeTeam:'Baseline Authority', awayTeam:'Wilco Warriors',     homeWins:3, awayWins:2, lines:[], summaryOnly:true, confirmed:true },
   { id:'lm_f26_1004_rpballers',   seasonId:FALL_2026_SEASON_ID, matchDate:'2026-10-04', homeTeam:'Baseline Authority', awayTeam:'RP Ballers',         homeWins:2, awayWins:3, lines:[], summaryOnly:true, confirmed:true },
@@ -2221,8 +2238,12 @@ function buildDefaultFall2026Opponents(springOpponents) {
   DEFAULT_FALL_2026_STANDINGS.forEach(row => {
     if (row.team === 'Baseline Authority') return;
     const prev = springOpponents && springOpponents[row.team];
+    let roster = prev && Array.isArray(prev.roster) ? JSON.parse(JSON.stringify(prev.roster)) : [];
+    if (row.team === 'Net Warriors 4.0' && !roster.length) {
+      roster = JSON.parse(JSON.stringify(FALL_2026_NET_WARRIORS_ROSTER));
+    }
     opps[row.team] = {
-      roster: prev && Array.isArray(prev.roster) ? JSON.parse(JSON.stringify(prev.roster)) : [],
+      roster,
       recentScores: [],
       teamNotes: `Fall 2026 Mens 4.0 Div 1: ${row.wins}-${row.losses} · Indiv ${row.indivW}-${row.indivL} · Sets ${row.setsW}-${row.setsL} · Games ${row.gamesW}-${row.gamesL} (${row.gamesPct})`
     };
@@ -2240,6 +2261,12 @@ function buildDefaultFall2026Season(springSeason, springRosterPrefs, springOppon
     const pref = prefsSrc[p.name] || p.pref || 'both';
     clonedRoster.push({ name: p.name, ntrp: Number(p.ntrp || 4.0), pref });
     clonedPrefs[p.name] = pref;
+  });
+  FALL_2026_EXTRA_PLAYERS.forEach(ep => {
+    if (!clonedRoster.some(p => p.name.toLowerCase() === ep.name.toLowerCase())) {
+      clonedRoster.push({ name: ep.name, ntrp: ep.ntrp, pref: ep.pref });
+      clonedPrefs[ep.name] = ep.pref;
+    }
   });
   return {
     id: FALL_2026_SEASON_ID,
@@ -2451,6 +2478,44 @@ function mergeDefaults(data) {
       }
     });
     data.fall2026DataSeeded = true;
+  }
+
+  // One-time migration for 9/13 Net Warriors 4.0 roster + 3 new Fall 2026 players
+  if (!data.fall2026M1Seeded && data.seasons[fallId]) {
+    const fs = data.seasons[fallId];
+    if (!Array.isArray(fs.roster)) fs.roster = [];
+    if (!fs.rosterPrefs) fs.rosterPrefs = {};
+    FALL_2026_EXTRA_PLAYERS.forEach(ep => {
+      if (!fs.roster.some(p => p.name.toLowerCase() === ep.name.toLowerCase())) {
+        fs.roster.push({ name: ep.name, ntrp: ep.ntrp, pref: ep.pref });
+        if (!fs.rosterPrefs[ep.name]) fs.rosterPrefs[ep.name] = ep.pref;
+      }
+    });
+    if (!fs.opponents) fs.opponents = {};
+    if (!fs.opponents['Net Warriors 4.0']) {
+      fs.opponents['Net Warriors 4.0'] = { roster: [], recentScores: [], teamNotes: '' };
+    }
+    if (!Array.isArray(fs.opponents['Net Warriors 4.0'].roster) || !fs.opponents['Net Warriors 4.0'].roster.length) {
+      fs.opponents['Net Warriors 4.0'].roster = JSON.parse(JSON.stringify(FALL_2026_NET_WARRIORS_ROSTER));
+    }
+    const m0913Sched = (fs.schedule || []).find(m => m.date === '2026-09-13' && (m.home === 'Net Warriors 4.0' || m.away === 'Net Warriors 4.0'));
+    if (m0913Sched && m0913Sched.time === 'TBD') {
+      m0913Sched.id = '1012147686';
+      m0913Sched.time = '1:00 PM';
+      m0913Sched.home = 'Net Warriors 4.0';
+      m0913Sched.away = 'Baseline Authority';
+      m0913Sched.homeCapt = '';
+      m0913Sched.awayCapt = 'Elan Vasudevan';
+      m0913Sched.venue = 'Away (Net Warriors 4.0)';
+    }
+    const m0913Match = (data.leagueMatches || []).find(m => (m.seasonId || DEFAULT_SEASON_ID) === fallId && m.matchDate === '2026-09-13' && m.summaryOnly);
+    if (m0913Match && m0913Match.homeTeam === 'Baseline Authority') {
+      m0913Match.homeTeam = 'Net Warriors 4.0';
+      m0913Match.awayTeam = 'Baseline Authority';
+      m0913Match.homeWins = 4;
+      m0913Match.awayWins = 1;
+    }
+    data.fall2026M1Seeded = true;
   }
 
   // Normalize all other seasons
@@ -4516,7 +4581,11 @@ function computeAnalytics(opts) {
         const ourWon = (weHome && line.winner === 'home') || (weAway && line.winner === 'away');
         const rawOurs = weHome ? (line.homePlayers || []) : (line.awayPlayers || []);
         const rawOpps = weHome ? (line.awayPlayers || []) : (line.homePlayers || []);
-        const resolvedOurs = rawOurs.map(n => resolveNameInPool(n, pool)).filter(Boolean);
+        const resolvedOurs = rawOurs.map(n => {
+          const clean = String(n || '').trim();
+          if (!clean || clean === '—' || clean === '-') return null;
+          return resolveNameInPool(clean, pool) || clean;
+        }).filter(Boolean);
         const orientedSets = (line.sets || []).map(s => ({
           our: weHome ? Number(s.home) : Number(s.away),
           their: weHome ? Number(s.away) : Number(s.home)
@@ -6089,11 +6158,11 @@ function parseUstaText(raw) {
     if (LINE_HDR_RE.test(lines[i])) { firstSectionIdx = i; break; }
   }
   var hdr = lines.slice(0, firstSectionIdx);
-  var SKIP_HDR = /^(Team ID|Home Team|Visiting Team|3rd Set|Match Win|Entry Date|Date Scheduled|Date Match|\s*$)/i;
+  var SKIP_HDR = /^(Team ID|Home Team|Visiting Team|3rd Set|Match Win|Entry Date|Date Scheduled|Date Match|Scorecard for|Status:|\*|\s*$)/i;
   var homeTeam = '', awayTeam = '', matchDate = '';
 
-  // Support both multi-line "Home\nVs.\nAway" (TennisLink) AND single-line "Home vs Away" (simplified)
-  var inlineVsLine = hdr.find(function(l) { return /\s+vs\.?\s+/i.test(l); });
+  // Support multi-line "Home\nVs.\nAway", single-line "Home vs Away", AND desktop TennisLink "Home\nTeam ID: *****\tVs.\tAway"
+  var inlineVsIdx = hdr.findIndex(function(l) { return /\s+vs\.?\s+/i.test(l); });
   var hvsIdx = hdr.findIndex(function(l) { return /^Vs\.?$/i.test(l); });
 
   if (hvsIdx >= 0) {
@@ -6103,10 +6172,24 @@ function parseUstaText(raw) {
     for (var i = hvsIdx + 1; i < hdr.length; i++) {
       if (hdr[i] && !SKIP_HDR.test(hdr[i]) && !/^\uFFFC/.test(hdr[i])) { awayTeam = hdr[i]; break; }
     }
-  } else if (inlineVsLine) {
-    var parts = inlineVsLine.split(/\s+vs\.?\s+/i);
-    homeTeam = (parts[0] || '').trim();
-    awayTeam = (parts[1] || '').trim();
+  } else if (inlineVsIdx >= 0) {
+    var parts = hdr[inlineVsIdx].split(/\s+vs\.?\s+/i);
+    var leftPart = (parts[0] || '').trim();
+    var rightPart = (parts[1] || '').trim();
+    if (leftPart && !SKIP_HDR.test(leftPart)) {
+      homeTeam = leftPart;
+    } else {
+      for (var i = inlineVsIdx - 1; i >= 0; i--) {
+        if (hdr[i] && !SKIP_HDR.test(hdr[i]) && !/^\uFFFC/.test(hdr[i])) { homeTeam = hdr[i]; break; }
+      }
+    }
+    if (rightPart && !SKIP_HDR.test(rightPart)) {
+      awayTeam = rightPart;
+    } else {
+      for (var i = inlineVsIdx + 1; i < hdr.length; i++) {
+        if (hdr[i] && !SKIP_HDR.test(hdr[i]) && !/^\uFFFC/.test(hdr[i])) { awayTeam = hdr[i]; break; }
+      }
+    }
   }
   if (!homeTeam || !awayTeam) {
     throw new Error('Could not extract team names. Expected "Home Team vs Away Team" or TennisLink "Vs." format.');
@@ -6138,14 +6221,22 @@ function parseUstaText(raw) {
   if (!sections.length) throw new Error('No line sections found. Expected "1# Singles", "1 Singles", "1D", etc.');
 
   var TIME_RE   = /^\d{1,2}:\d{2}\s*(am|pm)?$/i;
+  var LEAD_TIME_RE = /^\d{1,2}:\d{2}\s*(?:am|pm)\s+/i;
   var SKIP_LINE = /^(Completed|Match In Progress)$/i;
-  var SCORE_TOK = /^\d+-\d+(?:\(\d+\))?$/;
   var SCORE_LINE_RE = /^(?:\d+-\d+(?:\(\d+\))?[\s,]*)+(?:\s*(?:ret\.?|retired|def\.?|default))?$/i;
 
-  function splitPlayers(str, isDoubles) {
-    if (!isDoubles) return [str.trim()].filter(Boolean);
-    return str.split(/\s*(?:\/|&)\s*/).map(function(x) { return x.trim(); }).filter(Boolean);
+  function cleanPlayerLine(l) {
+    return String(l || '').replace(LEAD_TIME_RE, '').replace(/\t+/g, ' ').trim();
   }
+  function splitPlayers(str, isDoubles) {
+    var cleaned = cleanPlayerLine(str);
+    if (!cleaned) return [];
+    if (!isDoubles) return [cleaned];
+    return cleaned.split(/\s*(?:\/|&)\s*/).map(function(x) { return x.trim(); }).filter(Boolean);
+  }
+
+  var anyTennisLinkVs = false;
+  var anyTrophyFound = false;
 
   var parsedLines = sections.map(function(sec) {
     var isDoubles = sec.type === 'Doubles';
@@ -6157,15 +6248,17 @@ function parseUstaText(raw) {
     var homePlayers = [], awayPlayers = [], sets = [], trophyHome = false, trophyAway = false;
 
     if (vsIdx2 >= 0) {
-      // Real USTA TennisLink format with inner "Vs."
+      anyTennisLinkVs = true;
       var beforeVs = sec.rawLines.slice(0, vsIdx2);
       var afterVs  = sec.rawLines.slice(vsIdx2 + 1);
       trophyHome = beforeVs.some(function(l) { return l.indexOf('\uFFFC') >= 0; });
       trophyAway = afterVs.some(function(l) { return l.indexOf('\uFFFC') >= 0; });
+      if (trophyHome || trophyAway) anyTrophyFound = true;
 
       var isScoreL = function(l) { return SCORE_LINE_RE.test(l) && /\d+-\d+/.test(l); };
       var isNameL  = function(l) {
-        return l && l.indexOf('\uFFFC') < 0 && !TIME_RE.test(l) && !SKIP_LINE.test(l) && !isScoreL(l) && !/^(Retired|Default|Ret\.|Def\.)$/i.test(l);
+        var c = cleanPlayerLine(l);
+        return c && c.indexOf('\uFFFC') < 0 && !TIME_RE.test(c) && !SKIP_LINE.test(c) && !isScoreL(c) && !/^(Retired|Default|Ret\.|Def\.)$/i.test(c);
       };
       beforeVs.filter(isNameL).forEach(function(l) { homePlayers = homePlayers.concat(splitPlayers(l, isDoubles)); });
       var firstSc = afterVs.findIndex(isScoreL);
@@ -6178,13 +6271,15 @@ function parseUstaText(raw) {
         });
       });
     } else {
-      // Simplified format: Home player(s) line, Away player(s) line, Score line(s)
-      var nonEmpty = sec.rawLines.filter(function(l) { return l && !TIME_RE.test(l) && !SKIP_LINE.test(l); });
+      var nonEmpty = sec.rawLines.filter(function(l) {
+        var c = cleanPlayerLine(l);
+        return c && !TIME_RE.test(c) && !SKIP_LINE.test(c);
+      });
       var scoreRows = [];
       var nameRows = [];
       nonEmpty.forEach(function(l) {
         if (SCORE_LINE_RE.test(l) && /\d+-\d+/.test(l)) scoreRows.push(l);
-        else if (!/^(Retired|Default|Ret\.|Def\.)$/i.test(l)) nameRows.push(l);
+        else if (!/^(Retired|Default|Ret\.|Def\.)$/i.test(cleanPlayerLine(l))) nameRows.push(l);
       });
       if (nameRows.length >= 2) {
         homePlayers = splitPlayers(nameRows[0], isDoubles);
@@ -6200,13 +6295,16 @@ function parseUstaText(raw) {
       });
     }
 
+    var hwSets = sets.filter(function(s) { return s.home > s.away; }).length;
+    var awSets = sets.filter(function(s) { return s.away > s.home; }).length;
     var winner;
     if (trophyHome)      winner = 'home';
     else if (trophyAway) winner = 'away';
-    else {
-      var hw = sets.filter(function(s) { return s.home > s.away; }).length;
-      var aw = sets.filter(function(s) { return s.away > s.home; }).length;
-      winner = hw >= aw ? 'home' : 'away';
+    else                 winner = hwSets >= awSets ? 'home' : 'away';
+
+    // If TennisLink printed sets winner-first for an away winner (hwSets > awSets), orient sets to home-away
+    if (winner === 'away' && hwSets > awSets && sets.length) {
+      sets = sets.map(function(s) { return { home: s.away, away: s.home }; });
     }
 
     return { lineNum: sec.lineNum, type: sec.type, homePlayers: homePlayers, awayPlayers: awayPlayers, sets: sets, winner: winner, status: status };
@@ -6223,12 +6321,34 @@ function parseUstaText(raw) {
     matchDate: matchDate,
     lines: parsedLines,
     homeWins: homeWins,
-    awayWins: awayWins
+    awayWins: awayWins,
+    _missingTrophyIcons: anyTennisLinkVs && !anyTrophyFound
   };
 }
 
+function setParsedLineWinner(lineIdx, newWinner) {
+  if (!_parsedLeagueMatch || !_parsedLeagueMatch.lines || !_parsedLeagueMatch.lines[lineIdx]) return;
+  var line = _parsedLeagueMatch.lines[lineIdx];
+  if (line.winner !== newWinner) {
+    line.winner = newWinner;
+    if (Array.isArray(line.sets) && line.sets.length) {
+      line.sets = line.sets.map(function(s) { return { home: s.away, away: s.home }; });
+    }
+    _parsedLeagueMatch.homeWins = _parsedLeagueMatch.lines.filter(function(l) { return l.winner === 'home'; }).length;
+    _parsedLeagueMatch.awayWins = _parsedLeagueMatch.lines.filter(function(l) { return l.winner === 'away'; }).length;
+  }
+  var area = document.getElementById('import-preview-area');
+  if (area) area.innerHTML = renderLeagueMatchCard(_parsedLeagueMatch, true);
+}
+
 function renderLeagueMatchCard(match, showSaveBtn) {
-  var html = '<div class="match-preview">';
+  var html = '';
+  if (showSaveBtn && match._missingTrophyIcons) {
+    html += '<div style="margin-top:12px;margin-bottom:8px;padding:10px 12px;border-radius:8px;background:#fef9e7;border:1px solid #f1c40f;color:#7d6608;font-size:12px">' +
+      '⚠️ <strong>Verify line winners:</strong> TennisLink omits winner trophy icons when copying plain text. Click any player/pair below to mark the winner (set scores flip automatically).' +
+    '</div>';
+  }
+  html += '<div class="match-preview">';
   html += '<div class="match-preview-header">';
   html += '<div><div style="font-weight:600;font-size:14px">' + esc(match.homeTeam) + ' vs ' + esc(match.awayTeam) + '</div>';
   html += '<div style="font-size:12px;color:var(--text-muted);margin-top:2px">' + esc(match.matchDate || 'No date') + '</div></div>';
@@ -6240,17 +6360,19 @@ function renderLeagueMatchCard(match, showSaveBtn) {
 
   html += '<div class="preview-line-hdr"><span>Line</span><span>' + esc(match.homeTeam) + '</span><span>' + esc(match.awayTeam) + '</span><span>Sets</span></div>';
 
-  (match.lines || []).forEach(function(line) {
+  (match.lines || []).forEach(function(line, lIdx) {
     var label   = line.lineNum + (line.type === 'Singles' ? 'S' : 'D');
     var homeStr = (line.homePlayers || []).join(' / ');
     var awayStr = (line.awayPlayers || []).join(' / ');
     var setsStr = (line.sets || []).map(function(s) { return s.home + '-' + s.away; }).join(' ');
     if (line.status && line.status !== 'Completed') setsStr = (setsStr ? setsStr + ' ' : '') + '(' + line.status + ')';
     var hw = line.winner === 'home';
+    var hClick = showSaveBtn ? ' style="cursor:pointer;font-weight:' + (hw ? '600' : '400') + ';color:' + (hw ? 'var(--text)' : 'var(--text-muted)') + '" title="Click to mark Home winner" onclick="setParsedLineWinner(' + lIdx + ',\'home\')"' : ' style="font-weight:' + (hw ? '600' : '400') + ';color:' + (hw ? 'var(--text)' : 'var(--text-muted)') + '"';
+    var aClick = showSaveBtn ? ' style="cursor:pointer;font-weight:' + (!hw ? '600' : '400') + ';color:' + (!hw ? 'var(--text)' : 'var(--text-muted)') + '" title="Click to mark Away winner" onclick="setParsedLineWinner(' + lIdx + ',\'away\')"' : ' style="font-weight:' + (!hw ? '600' : '400') + ';color:' + (!hw ? 'var(--text)' : 'var(--text-muted)') + '"';
     html += '<div class="preview-line-grid">';
     html += '<span style="font-family:var(--font-mono,monospace);font-size:11px;color:var(--text-dim)">' + esc(label) + '</span>';
-    html += '<span style="font-weight:' + (hw ? '600' : '400') + ';color:' + (hw ? 'var(--text)' : 'var(--text-muted)') + '">' + esc(homeStr) + (hw ? ' <span style="font-size:11px;color:var(--success);font-weight:700">W</span>' : '') + '</span>';
-    html += '<span style="font-weight:' + (!hw ? '600' : '400') + ';color:' + (!hw ? 'var(--text)' : 'var(--text-muted)') + '">' + esc(awayStr) + (!hw ? ' <span style="font-size:11px;color:var(--success);font-weight:700">W</span>' : '') + '</span>';
+    html += '<span' + hClick + '>' + esc(homeStr) + (hw ? ' <span style="font-size:11px;color:var(--success);font-weight:700">W</span>' : '') + '</span>';
+    html += '<span' + aClick + '>' + esc(awayStr) + (!hw ? ' <span style="font-size:11px;color:var(--success);font-weight:700">W</span>' : '') + '</span>';
     html += '<span style="font-family:var(--font-mono,monospace);font-size:12px">' + esc(setsStr) + '</span>';
     html += '</div>';
   });
@@ -6324,6 +6446,7 @@ async function saveLeagueMatch() {
     appData.leagueMatches.splice(appData.leagueMatches.indexOf(dup), 1);
   }
   delete _parsedLeagueMatch.summaryOnly;
+  delete _parsedLeagueMatch._missingTrophyIcons;
   appData.leagueMatches.unshift(_parsedLeagueMatch);
   await persistData();
   showToast('Match saved!');
